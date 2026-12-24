@@ -1,181 +1,381 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>هدية خاصة — Nousty</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #fff7f8;
-      --bg-2: #fdecef;
-      --card: rgba(255, 255, 255, 0.88);
-      --text: #2a1720;
-      --muted: #6e4e5c;
-      --accent: #d6336c;
-      --accent-2: #ff85a1;
-      --gold: #c99b4e;
-      --border: rgba(214, 51, 108, 0.16);
-      --shadow: 0 18px 45px rgba(120, 26, 62, 0.12);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My Nousti ❤️</title>
 
-    body.dark {
-      --bg: #140d13;
-      --bg-2: #22131d;
-      --card: rgba(34, 20, 30, 0.88);
-      --text: #fceef3;
-      --muted: #c9a7b6;
-      --accent: #ff5c8a;
-      --accent-2: #ff9ebb;
-      --gold: #e5be73;
-      --border: rgba(255, 92, 138, 0.22);
-      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-    }
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
 
-    body {
-      font-family: "Cairo", sans-serif;
-      background: radial-gradient(circle at top, var(--bg-2), var(--bg) 65%);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-      transition: background 0.4s ease, color 0.4s ease;
-    }
+body{
+background:#090707;
+color:#fff;
+font-family:'Cairo',sans-serif;
+overflow-x:hidden;
+min-height:100vh;
+}
 
-    .progress-bar {
-      position: fixed;
-      top: 0; right: 0;
-      height: 4px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--accent), var(--accent-2));
-      z-index: 1000;
-      transition: width 0.12s linear;
-    }
+:root{
+--red:#b30d32;
+--gold:#d8b56b;
+}
 
-    .top-controls {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      display: flex;
-      gap: 8px;
-      z-index: 900;
-      flex-wrap: wrap;
-    }
+#intro{
+position:fixed;
+inset:0;
+z-index:10;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:25px;
+background:radial-gradient(ellipse at center,#3c0715,#100609 65%,#050505);
+transition:1s;
+}
 
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      backdrop-filter: blur(12px);
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
+#intro.hide{
+opacity:0;
+visibility:hidden;
+pointer-events:none;
+}
 
-    .btn:hover { transform: translateY(-2px); }
-    .btn.primary {
-      background: linear-gradient(135deg, var(--accent), #b5174d);
-      color: #fff;
-      border: none;
-    }
+.crown{
+font-size:48px;
+margin-bottom:20px;
+animation:glow 2s infinite;
+}
 
-    /* Envelope Gate */
-    #gate {
-      position: fixed;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: radial-gradient(circle at center, var(--bg-2), var(--bg));
-      z-index: 800;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
-    }
+#intro h1{
+font-family:'Amiri',serif;
+font-size:clamp(32px,8vw,48px);
+color:#f1d59a;
+text-shadow:0 0 20px #c21d46;
+}
 
-    #gate.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+#intro p{
+color:#e6c8ce;
+margin:15px 0 28px;
+}
 
-    .envelope-wrap {
-      text-align: center;
-      max-width: 440px;
-      width: 100%;
-    }
+button{
+background:linear-gradient(135deg,#d52b50,#79091f);
+color:white;
+border:1px solid #e7bd76;
+padding:14px 32px;
+border-radius:40px;
+font:700 17px 'Cairo';
+cursor:pointer;
+box-shadow:0 0 25px #a5143c66;
+}
 
-    .envelope {
-      position: relative;
-      width: 290px;
-      height: 190px;
-      margin: 0 auto 24px;
-      background: linear-gradient(145deg, #f3a6b8, #d6336c);
-      border-radius: 16px;
-      box-shadow: 0 24px 60px rgba(180, 25, 78, 0.28);
-      cursor: pointer;
-      transition: transform 0.35s ease;
-      overflow: hidden;
-    }
+button:active{transform:scale(.96)}
 
-    .envelope:hover { transform: scale(1.03); }
+main{
+display:none;
+max-width:850px;
+margin:auto;
+padding:45px 18px;
+}
 
-    .envelope::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(0 0, 50% 56%, 100% 0);
-      background: linear-gradient(180deg, #ff9ebb, #e04377);
-      z-index: 2;
-    }
+main.show{
+display:block;
+animation:enter 1.2s;
+}
 
-    .seal {
-      position: relative;
-      z-index: 3;
-      width: 66px;
-      height: 66px;
-      margin: 62px auto 0;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffe39f, var(--gold));
-      color: #4b2b05;
-      display: grid;
-      place-items: center;
-      font-size: 1.7rem;
-      font-weight: 800;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
-    }
+@keyframes enter{
+from{opacity:0;transform:translateY(30px)}
+to{opacity:1;transform:translateY(0)}
+}
 
-    /* Main Content */
-    main {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 86px 18px 90px;
-      display: none;
-    }
+@keyframes glow{
+50%{
+transform:scale(1.12);
+filter:drop-shadow(0 0 15px #ff315d);
+}
+}
 
-    main.visible { display: block; animation: fadeUp 0.8s ease; }
+.hero{
+text-align:center;
+padding:35px 10px;
+}
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+.small-title{
+color:#d9b76c;
+letter-spacing:4px;
+font-size:12px;
+}
 
-    .hero {
-      text-align: center;
-      padding: 36px 22px;
-      border-radius: 28px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      margin-bottom: 26px;
-    }
+h2{
+font-family:'Amiri',serif;
+font-size:clamp(38px,9vw,62px);
+color:#f0d18b;
+margin:12px 0;
+text-shadow:0 0 20px #b31a3e66;
+}
 
-    .hero h1 {
-      font-family: "Amiri", serif;
-      font-size: clamp(2.1rem, 5
+.line{
+width:100px;
+height:2px;
+background:linear-gradient(90deg,transparent,#d8b56b,transparent);
+margin:20px auto;
+}
+
+.intro-text{
+color:#e9b9c4;
+font-size:18px;
+}
+
+.box{
+background:linear-gradient(145deg,#1c0b10,#10090c);
+border:1px solid #6c2639;
+border-radius:22px;
+padding:25px 19px;
+margin:25px 0;
+box-shadow:0 15px 50px #0008,inset 0 0 25px #7b12201c;
+text-align:center;
+}
+
+#letter{
+display:none;
+animation:enter 1s;
+}
+
+.message{
+font-size:clamp(15px,4vw,18px);
+line-height:2.3;
+white-space:pre-line;
+color:#fff0f2;
+}
+
+.signature{
+font-family:'Amiri',serif;
+font-size:30px;
+color:#e9c77f;
+margin-top:25px;
+}
+
+.media-title{
+font-family:'Amiri',serif;
+font-size:29px;
+color:#e8c47c;
+margin-bottom:18px;
+}
+
+.media-placeholder{
+border:1px dashed #a94a60;
+border-radius:15px;
+padding:18px;
+color:#d8b56b;
+}
+
+#ourgif{
+width:100%;
+max-width:500px;
+border-radius:18px;
+border:1px solid #9a344c;
+margin-top:15px;
+}
+
+footer{
+text-align:center;
+color:#b98d98;
+padding:35px 10px;
+font-size:13px;
+}
+
+.heart{
+position:fixed;
+bottom:-40px;
+pointer-events:none;
+z-index:20;
+animation:rise 7s linear forwards;
+}
+
+@keyframes rise{
+to{
+transform:translateY(-110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+.stars{
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:radial-gradient(#fff8 1px,transparent 1px);
+background-size:65px 65px;
+opacity:.12;
+}
+
+@media(max-width:450px){
+.message{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<section id="intro">
+
+<div class="crown">👑</div>
+
+<div class="small-title">A SPECIAL NIGHT</div>
+
+<h1>عندي ليك مفاجأة يا نوستي ❤️</h1>
+
+<p>حضّري قلبك يا أميرتي... الليلة ليلتك 🎂</p>
+
+<button onclick="startParty()">
+اضغطي هنا باش تبدأ المفاجأة ❤️
+</button>
+
+</section>
+
+<main id="main">
+
+<section class="hero">
+
+<div class="small-title">HAPPY BIRTHDAY</div>
+
+<h2>Happy Birthday Nousti</h2>
+
+<div class="line"></div>
+
+<p class="intro-text">إلى نوستييي عمريي ❤️</p>
+
+<div style="font-size:40px;margin-top:20px">
+🥳 🎂 🥂
+</div>
+
+</section>
+
+<div class="box">
+
+<p style="color:#e8c47c;margin-bottom:18px">
+عندي كلام خاص ليك...
+</p>
+
+<button id="reveal" onclick="revealLetter()">
+اضغطي باش تكتشفي رسالتك 💌
+</button>
+
+<div id="letter">
+
+<div class="line"></div>
+
+<div class="message">نووستيييي عيد ميلاد سعيييد اعمرييي 😁❤️
+كبرت شطوووورتيييييي الفحلة 🥳
+
+ان شاء الله تكوون سنة مليئة بالفرح و السعادة، تستااهلي كللل خيررر يااا اجمل و احن و اطيب قلب ❤️🫂
+
+ربي يحفظك و يخليك ليا ديماا حبيي، ربي يكتبلك ليا حلااليي ❤️🫂
+
+عاام وراا عاام تبقاااي ديمااا تاعيييي ااابب تاااعييي 😁😁❤️❤️❤️❤️🫂
+
+الليلة لييييييتككككك اليووووم حفلة للصبااااححححح مياااار يووووم ذااااا 🥳🥳🥳🥳🥳🥳🥳❤️❤️❤️
+
+نموووووتتتتتت عنكككك انوستيااااا، نعشقككككككككككك و رااكي تساالينييي كاادوووووو 😁😁😁❤️❤️❤️❤️🥳🥳🥳🥳🥳</div>
+
+<div class="signature">
+من يحيوح لنوستي ❤️
+</div>
+
+</div>
+
+</div>
+
+<div class="box">
+
+<div class="media-title">لحظاتنا ❤️</div>
+
+<div class="media-placeholder">
+
+GIF تاعكم ❤️
+
+<img
+id="ourgif"
+src="nousti.gif"
+alt="ذكرياتنا"
+onerror="this.style.display='none'"
+>
+
+</div>
+
+</div>
+
+<footer>
+صُنعت بكل الحب... من أجل نوستي ❤️
+</footer>
+
+</main>
+
+<audio id="song" preload="auto">
+<source src="حفلة نوستي.m4a" type="audio/mp4">
+</audio>
+
+<script>
+
+function startParty(){
+
+document.getElementById('intro').classList.add('hide');
+
+document.getElementById('main').classList.add('show');
+
+}
+
+function revealLetter(){
+
+document.getElementById('letter').style.display='block';
+
+document.getElementById('reveal').style.display='none';
+
+const song=document.getElementById('song');
+
+song.currentTime=0;
+
+song.play().catch(()=>{
+console.log('تعذر تشغيل الصوت');
+});
+
+setTimeout(()=>{
+
+document.getElementById('letter').scrollIntoView({
+behavior:'smooth',
+block:'center'
+});
+
+},100);
+
+}
+
+setInterval(()=>{
+
+const h=document.createElement('div');
+
+h.className='heart';
+
+h.textContent=['❤️','💗','✨','🌹','💕'][
+Math.floor(Math.random()*5)
+];
+
+h.style.left=Math.random()*100+'vw';
+
+h.style.fontSize=(16+Math.random()*20)+'px';
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),7000);
+
+},650);
+
+</script>
+
+</body>
+</html>
